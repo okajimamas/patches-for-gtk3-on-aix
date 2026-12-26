@@ -1,0 +1,14 @@
+--- a/meson.build
++++ b/meson.build
+@@ -33,6 +33,11 @@
+ else
+   # stable release
+   cairo_libversion = '@0@.@1@.@2@'.format(cairo_version_sonum, cairo_version, cairo_version_micro)
++endif
++# On AIX the file name becomes the member name in lib*.a, and programs are bound to it.
++# Use the soversion only, so that an update keeps the name.
++if host_machine.system() == 'aix'
++  cairo_libversion = '@0@'.format(cairo_version_sonum)
+ endif
+ 
+ conf = configuration_data()

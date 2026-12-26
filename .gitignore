@@ -1,0 +1,12 @@
+# downloaded by fetch-sources.sh
+*.tar.xz
+*.tar.gz
+*.otf
+*.part
+/font/SOURCES/LICENSE
+# made by rpmbuild
+BUILD/
+BUILDROOT/
+RPMS/
+SRPMS/
+*.rpm

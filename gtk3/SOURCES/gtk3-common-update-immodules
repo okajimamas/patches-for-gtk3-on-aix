@@ -1,0 +1,9 @@
+#!/usr/bin/ksh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 okajimamas
+# Write the list of input methods again, after an input method package has added or removed a
+# module in /opt/gtk3-common/lib/gtk-3.0/3.0.0/immodules. Run it as root.
+D=/opt/gtk3-common/lib/gtk-3.0/3.0.0; C=$D/immodules.cache; N=$C.new
+umask 022; unset LIBPATH
+if /opt/gtk3-common/bin/gtk-query-immodules-3.0 $D/immodules/*.so > $N && [ -s $N ]; then mv $N $C && chmod 644 $C
+else rm -f $N; echo "$0: failed, $C is unchanged" >&2; exit 1; fi

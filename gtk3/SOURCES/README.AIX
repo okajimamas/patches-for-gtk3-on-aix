@@ -1,0 +1,83 @@
+Common GTK 3 libraries for AIX - unofficial build
+
+This package is not made, endorsed or supported by the GTK, cairo, Pango, X.Org or any
+other project named here. Libraries are 64-bit only. All files are below /opt/gtk3-common, except
+/opt/freeware/etc/fonts/conf.d/05-gtk3-common-unofficial.conf (see FONTS).
+
+PARTS
+  gtk+ 3.24.43, cairo 1.18.4, pango 1.50.14, pixman 0.46.4, libepoxy 1.5.10, atk 2.38.0,
+  at-spi2-core 2.38.0, at-spi2-atk 2.38.0
+  libX11 1.8.14, libxcb 1.17.0, libXau 1.0.12, libXdmcp 1.1.5, libXext 1.3.7,
+  libXfixes 6.0.2, libXi 1.8.4, libXrandr 1.5.5, libXrender 0.9.13, libXcursor 1.2.3,
+  libXcomposite 0.4.7, libXdamage 1.1.7, libXinerama 1.1.6, libXtst 1.2.6, libICE 1.1.2,
+  libSM 1.2.6
+  hicolor-icon-theme 0.17, Tango icon theme 0.8.90 (only its PNG icons, 16, 22 and 32)
+  -devel also has the X11 protocol headers (xorgproto 2026.1) and pthread-stubs.pc (0.5).
+  GLib, HarfBuzz, Fontconfig, FreeType, FriBidi, gdk-pixbuf, libpng, zlib, gettext, D-Bus,
+  libgcc and shared-mime-info come from the AIX Toolbox.
+
+OUR CHANGES (the patches are in the source package)
+  - gtk+: a macro of the AIX headers is removed (func_data); the X11 backend is linked in
+    from objects, because the AIX linker does not export symbols from archives.
+  - libepoxy: works without err.h and RTLD_NOLOAD, which AIX does not have.
+  - All meson parts: the member name in lib*.a has only the interface version, for example
+    libcairo.a(libcairo.so.2), so that programs keep working after an update.
+  - Tango: a new index.theme that lists only the PNG folders.
+  - Left out: libpangoxft, documentation, man pages, GTK 2 and GNOME helper files, systemd files.
+
+HOW A PROGRAM USES IT
+  Link it with this path (after all other options):
+    -Wl,-blibpath:/opt/gtk3-common/lib:/opt/freeware/lib/pthread/ppc64:/opt/freeware/lib:/opt/freeware/lib64:/usr/lib:/lib
+  /opt/freeware/lib must come before /opt/freeware/lib64. GLib loads /opt/freeware/lib/libintl.a
+  by its full path. If a program finds the one in lib64 first, two copies are loaded, and the
+  translations that the program sets up are not seen by GLib.
+  and, for pkg-config: PKG_CONFIG_PATH=/opt/gtk3-common/lib/pkgconfig:/opt/gtk3-common/share/pkgconfig
+  Give -L/opt/gtk3-common/lib and -I/opt/gtk3-common/include before those of /opt/freeware.
+
+  NEVER set LIBPATH to /opt/gtk3-common/lib for a whole session or in /etc/environment. AIX
+  programs such as mwm and aixterm need the libX11.a of AIX, which has other members. With
+  this libX11.a in front of it they do not start.
+
+  A program must be able to find the settings schemas of GTK, otherwise GTK ends the program
+  when a file chooser is opened. Read this file in the start script of the program:
+    . /opt/gtk3-common/share/gtk3-common/gtk3-common-env.sh
+  It puts /opt/gtk3-common/share and /opt/freeware/share into XDG_DATA_DIRS. In a locale with
+  an upper case name, such as JA_JP.UTF-8, it also sets LANGUAGE (here ja_JP:ja) if it is not
+  set, because the folders of the translations have lower case names.
+
+  A package that uses these libraries should have: Requires: gtk3-common(abi) = 1
+  and should switch off automatic dependencies for them. rpm knows the libraries here only
+  by that name, on purpose: they must not be taken for those of the AIX Toolbox.
+
+INPUT METHODS
+  A package that adds a module to /opt/gtk3-common/lib/gtk-3.0/3.0.0/immodules runs
+  /opt/gtk3-common/bin/gtk3-common-update-immodules after installation and removal.
+
+ICONS
+  /opt/gtk3-common/etc/gtk-3.0/settings.ini selects the Tango icons. The settings of a user
+  or of a desktop have priority. SVG icons need an SVG loader for gdk-pixbuf, which is not part
+  of this package.
+
+FONTS
+  Pango needs at least one TrueType or OpenType font. It does not use PCF and Type 1 fonts, and
+  AIX may have only those. Without a usable font all characters are shown as boxes, and windows
+  can get a wrong size. This package therefore requires dejavu-sans-fonts and
+  dejavu-sans-mono-fonts of the AIX Toolbox.
+  The Fontconfig of the AIX Toolbox does not search /opt/freeware/share/fonts, where these fonts
+  are. The file 05-gtk3-common-unofficial.conf adds that folder.
+  DejaVu has no Japanese characters. For Japanese text install a font such as Noto Sans CJK JP
+  (package noto-sans-cjk-jp-fonts-unofficial).
+
+INSTALLATION
+  The packages of the AIX Toolbox that are required must have at least the versions that this
+  package was built with. An AIX image can have older versions of glib2, zlib and expat. They are
+  then updated. Python and dnf use zlib and expat too: look at the list before you agree
+    dnf --assumeno install glib2 zlib expat
+  and keep the old packages, so that you can go back with rpm -Uvh --oldpackage.
+
+SYSTEM
+  Built on AIX 7.3 TL4. Older levels are not tested.
+
+LICENCES
+  /opt/gtk3-common/share/licenses, one folder for each part. The scripts and texts of this
+  package itself: MIT License, copyright (c) 2026 okajimamas.

@@ -1,0 +1,12 @@
+--- a/pixman/meson.build
++++ b/pixman/meson.build
+@@ -126,7 +126,8 @@
+   c_args : libpixman_extra_cargs,
+   dependencies : [dep_m, dep_threads],
+   include_directories : cpu_features_inc,
+-  version : meson.project_version(),
++  # AIX: the member name in libpixman-1.a, keep it the same after an update
++  version : host_machine.system() == 'aix' ? '0' : meson.project_version(),
+   install : true,
+ )
+ 

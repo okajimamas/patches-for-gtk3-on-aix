@@ -1,0 +1,14 @@
+--- a/meson.build
++++ b/meson.build
+@@ -10,6 +10,11 @@
+ 
+ atk_bridge_soversion = 0
+ atk_bridge_libversion = '0.0.0'
++# On AIX the file name becomes the member name in lib*.a, and programs are bound to it.
++# Use the soversion only, so that an update keeps the name.
++if host_machine.system() == 'aix'
++  atk_bridge_libversion = '0'
++endif
+ 
+ cc = meson.get_compiler('c')
+ host_system = host_machine.system()

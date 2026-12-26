@@ -1,0 +1,14 @@
+--- a/meson.build
++++ b/meson.build
+@@ -39,6 +39,11 @@
+ atk_soversion = 0
+ current = atk_binary_age - atk_interface_age
+ atk_libversion = '@0@.@1@.@2@'.format(atk_soversion, current, atk_interface_age)
++# On AIX the file name becomes the member name in lib*.a, and programs are bound to it.
++# Use the soversion only, so that an update keeps the name.
++if host_machine.system() == 'aix'
++  atk_libversion = '@0@'.format(atk_soversion)
++endif
+ darwin_versions = ['@0@'.format(current + 1), '@0@.@1@'.format(current + 1, atk_interface_age)]
+ 
+ add_project_arguments([ '-DG_DISABLE_SINGLE_INCLUDES', '-DATK_DISABLE_SINGLE_INCLUDES' ], language: 'c')

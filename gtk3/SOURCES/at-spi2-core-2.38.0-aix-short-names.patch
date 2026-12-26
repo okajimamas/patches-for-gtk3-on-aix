@@ -1,0 +1,14 @@
+--- a/meson.build
++++ b/meson.build
+@@ -16,6 +16,11 @@
+ host_system = host_machine.system()
+ 
+ soversion = '0.0.1'
++# On AIX the file name becomes the member name in lib*.a, and programs are bound to it.
++# Use the soversion only, so that an update keeps the name.
++if host_machine.system() == 'aix'
++  soversion = '0'
++endif
+ 
+ at_spi_conf = configuration_data()
+ at_spi_conf.set('GETTEXT_PACKAGE', meson.project_name())

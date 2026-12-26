@@ -1,0 +1,15 @@
+--- a/meson.build
++++ b/meson.build
+@@ -125,6 +125,12 @@
+   current = gtk_binary_age - gtk_interface_age
+   gtk_library_version = '@0@.@1@.@2@'.format(gtk_soversion, current, gtk_interface_age)
+   gail_library_version = '0.0.0'
++endif
++# On AIX the file name becomes the member name in lib*.a, and programs are bound to it.
++# Use the soversion only, so that an update keeps the name.
++if host_machine.system() == 'aix'
++  gtk_library_version = gtk_soversion
++  gail_library_version = gtk_soversion
+ endif
+ 
+ osx_current = gtk_binary_age - gtk_interface_age + 1

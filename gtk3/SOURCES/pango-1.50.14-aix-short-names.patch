@@ -1,0 +1,14 @@
+--- a/meson.build
++++ b/meson.build
+@@ -42,6 +42,11 @@
+ # Maintain version scheme with libtool
+ pango_soversion = 0
+ pango_libversion = '@0@.@1@.@2@'.format(pango_soversion, (pango_binary_age - pango_interface_age), pango_interface_age)
++# On AIX the file name becomes the member name in lib*.a, and programs are bound to it.
++# Use the soversion only, so that an update keeps the name.
++if host_machine.system() == 'aix'
++  pango_libversion = '@0@'.format(pango_soversion)
++endif
+ osx_current = pango_binary_age - pango_interface_age + 1
+ pango_osxversion = [osx_current, '@0@.@1@.0'.format(osx_current, pango_interface_age)]
+ 

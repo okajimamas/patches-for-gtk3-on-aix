@@ -1,0 +1,12 @@
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -69,7 +69,8 @@
+ libepoxy = library(
+   'epoxy',
+   sources: epoxy_sources + epoxy_headers,
+-  version: '0.0.0',
++  # AIX: the member name in libepoxy.a, keep it the same after an update
++  version: host_system == 'aix' ? '0' : '0.0.0',
+   darwin_versions: darwin_versions,
+   install: true,
+   dependencies: epoxy_deps,

@@ -1,0 +1,12 @@
+Noto Sans CJK JP (Regular and Bold) for AIX - unofficial package
+
+The two font files are the unchanged files of the release Sans2.004 of
+https://github.com/notofonts/noto-cjk (NotoSansCJKjp-Regular.otf, NotoSansCJKjp-Bold.otf).
+This package is not made, endorsed or supported by the authors of the fonts.
+Licence: SIL Open Font License 1.1, see LICENSE in this folder. The small files of this
+package itself: MIT License, copyright (c) 2026 okajimamas.
+
+The fonts are in /opt/freeware/share/fonts/noto-sans-cjk-jp. The file
+/opt/freeware/etc/fonts/conf.d/66-noto-sans-cjk-jp-unofficial.conf tells the Fontconfig
+of the AIX Toolbox about that folder. After installation and removal the font cache is
+renewed, if fc-cache is there.
