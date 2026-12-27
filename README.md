@@ -74,7 +74,7 @@ documentation. SVG icons need an SVG loader for gdk-pixbuf.
   documents) are under the [MIT License](LICENSE).
 - Each patch is under the licence of the project it changes: GTK, Pango and ATK
   LGPL 2.0 or later, AT-SPI LGPL 2.1 or later, cairo LGPL 2.1 or MPL 1.1, pixman and
-  libepoxy MIT.
+  libepoxy MIT. The texts are in [licences/](licences).
 - The sources you download keep their own licences. The built packages contain the
   licence texts in `/opt/gtk3-common/share/licenses`. If you pass built packages on,
   you must also follow the licences of the parts; for the LGPL ones that includes
